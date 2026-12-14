@@ -73,11 +73,33 @@ header .wrap{max-width:none}
 .figs .wrap{max-width:none;padding-inline:calc(max(5vw,16px) - max(2vw,16px))}
 .li-link{display:inline-block;margin-top:16px;font-size:14.5px;font-weight:500;color:var(--soft);text-underline-offset:3px}
 .li-link:hover{color:var(--teal)}
-.worked{border-bottom:1px solid var(--rule)}
-.worked .wrap{max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 40px;padding:22px max(5vw,16px)}
-.worked-label{margin:0;font-size:14px;color:var(--soft);flex:none}
-.worked-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 36px;flex:1;justify-content:space-between}
-.worked-list li{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(19px,1.8vw,23px);color:var(--ink);opacity:.82;white-space:nowrap}
+.journey{border-bottom:1px solid var(--rule)}
+.journey .wrap{max-width:none;padding:48px max(5vw,16px) 52px}
+.jr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 40px;margin-bottom:34px}
+.jr-title{font-size:clamp(26px,2.6vw,34px)}
+.jr-sub{margin:0;font-size:15.5px;color:var(--soft)}
+.jr-track{overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+@media(min-width:601px) and (max-width:1180px){.jr-track{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}}
+.jr-inner{position:relative;min-width:1080px}
+.jr-base,.jr-line{position:absolute;left:7px;right:calc((100% - 120px)/7 - 7px);top:34px;height:2px}
+.jr-base{background:var(--rule)}
+.jr-line{background:var(--gold);transform-origin:left center}
+.jr{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px}
+.jr li{display:flex;flex-direction:column;gap:6px}
+.jr-year{height:22px;font-size:13.5px;font-weight:600;color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.jr-dot{width:14px;height:14px;margin:0 0 10px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.jr strong{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(21px,1.75vw,25px);line-height:1.15;color:var(--ink)}
+.jr-role{font-size:13.5px;line-height:1.45;color:var(--soft)}
+.jr li.now .jr-dot{background:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 22%,transparent)}
+.jr li.now strong{color:var(--teal)}
+@media(max-width:600px){
+.jr-inner{min-width:0}
+.jr{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:30px}
+.jr-base,.jr-line{left:6px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+.jr-line{transform-origin:top center}
+.jr li{position:relative;gap:2px}
+.jr-year{height:auto}
+.jr-dot{position:absolute;left:-30px;top:3px;margin:0}}
 .svc{border-top:1px solid var(--rule)}
 .svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .svc-card{display:flex;flex-direction:column;background:var(--tint);border:1px solid var(--rule);border-radius:6px;padding:28px 24px}
@@ -87,7 +109,7 @@ header .wrap{max-width:none}
 .svc-card a::after{content:" \2192"}
 .svc-card a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1100px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}.worked .wrap{display:block}.worked-label{margin-bottom:8px}.worked-list{justify-content:flex-start;gap:6px 24px}}
+@media(max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
 .figs{background:var(--field);color:var(--onfield);border-top:1px solid rgba(201,162,77,.5)}
 .figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .fig{padding:28px max(2vw,16px);border-inline-start:1px solid rgba(255,255,255,.12)}
@@ -222,9 +244,9 @@ nav{flex-wrap:nowrap;gap:18px;overflow-x:auto;scrollbar-width:none;width:100%;ma
   <div class="fig"><b data-count="800">800</b><span>retail outlets under his finance remit</span></div>
 </div></section>
 
-<section class="worked" aria-label="Organisations worked with"><div class="wrap">
-  <p class="worked-label">Career across</p>
-  <ul class="worked-list"><li>EY</li><li>Otis</li><li>Carrier</li><li>National Foodstuff</li><li>Barns</li><li>Elm</li></ul>
+<section class="journey" aria-label="Career path"><div class="wrap">
+  <div class="jr-head"><h2 class="jr-title">From the audit floor to the boardroom</h2><p class="jr-sub">Big Four audit, two NYSE listed groups and Saudi industry, in that order.</p></div>
+  <div class="jr-track"><div class="jr-inner"><span class="jr-base" aria-hidden="true"></span><span class="jr-line" aria-hidden="true"></span><ol class="jr"><li><span class="jr-year">2007</span><span class="jr-dot" aria-hidden="true"></span><strong>EY</strong><span class="jr-role">Audit and assurance</span></li><li><span class="jr-year">2013</span><span class="jr-dot" aria-hidden="true"></span><strong>Otis</strong><span class="jr-role">Internal audit manager, Saudi Arabia and UAE</span></li><li><span class="jr-year">2017</span><span class="jr-dot" aria-hidden="true"></span><strong>Carrier</strong><span class="jr-role">Assistant finance controller, GCC</span></li><li><span class="jr-year">2019</span><span class="jr-dot" aria-hidden="true"></span><strong>National Foodstuff</strong><span class="jr-role">Finance manager</span></li><li><span class="jr-year">2021</span><span class="jr-dot" aria-hidden="true"></span><strong>Barns</strong><span class="jr-role">CFO, Saudi Arabia and Bahrain</span></li><li><span class="jr-year">2024</span><span class="jr-dot" aria-hidden="true"></span><strong>Elm</strong><span class="jr-role">Finance advisor, Emdad by Elm</span></li><li class="now"><span class="jr-year">Today</span><span class="jr-dot" aria-hidden="true"></span><strong>Boards</strong><span class="jr-role">Two board seats through the Veblen Director Program</span></li></ol></div></div>
 </div></section>
 
 <section class="band" id="about"><div class="wrap about">
@@ -436,7 +458,11 @@ if(window.gsap&&window.ScrollTrigger){
     };
     reveal('.band h2');
     reveal('.about .pull, .about p');
-    reveal('.worked-label, .worked-list li',.06);
+    const vert=matchMedia('(max-width: 600px)').matches;
+    const jrTrig={trigger:'.journey',start:'top 78%',once:true};
+    gsap.fromTo('.jr-line',vert?{scaleY:0}:{scaleX:0},{...(vert?{scaleY:1}:{scaleX:1}),duration:1.8,ease:'power2.inOut',scrollTrigger:jrTrig});
+    gsap.from('.jr-head > *',{autoAlpha:0,y:18,duration:.7,ease,stagger:.1,scrollTrigger:jrTrig});
+    gsap.from('.jr li',{autoAlpha:0,y:16,duration:.6,ease,stagger:.22,delay:.15,scrollTrigger:jrTrig});
     reveal('.svc-card',.1);
     reveal('.job',.1);
     reveal('.result');
